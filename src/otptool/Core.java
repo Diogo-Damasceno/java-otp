@@ -11,12 +11,18 @@ public class Core {
         if (s == null) {
             throw new IllegalArgumentException("input nao pode ser nulo");
         }
+        if (s.isEmpty()) {
+            return "";
+        }
         return Base64.getEncoder().encodeToString(s.getBytes(CS));
     }
 
     public static String decode(String s) {
         if (s == null) {
             throw new IllegalArgumentException("input nao pode ser nulo");
+        }
+        if (s.isEmpty()) {
+            return "";
         }
         return new String(Base64.getDecoder().decode(s), CS);
     }

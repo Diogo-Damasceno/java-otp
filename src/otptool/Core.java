@@ -5,10 +5,19 @@ import java.nio.charset.StandardCharsets;
 
 /** Codificador base64 (uso autorizado). */
 public class Core {
+    private static final java.nio.charset.Charset CS = StandardCharsets.UTF_8;
+
     public static String encode(String s) {
-        return Base64.getEncoder().encodeToString(s.getBytes(StandardCharsets.UTF_8));
+        if (s == null) {
+            throw new IllegalArgumentException("input nao pode ser nulo");
+        }
+        return Base64.getEncoder().encodeToString(s.getBytes(CS));
     }
+
     public static String decode(String s) {
-        return new String(Base64.getDecoder().decode(s), StandardCharsets.UTF_8);
+        if (s == null) {
+            throw new IllegalArgumentException("input nao pode ser nulo");
+        }
+        return new String(Base64.getDecoder().decode(s), CS);
     }
 }
